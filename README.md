@@ -6,6 +6,8 @@ work ownership, service levels, and operational outcomes.
 Built by **Pablozxch Studios** as the first product in a new portfolio of
 practical information systems.
 
+**Live product:** [Open the Cloudflare deployment](https://pablozxch-service-operations.pablozxch.workers.dev)
+
 ## Product proof
 
 - Responsive service-operations dashboard.
@@ -23,7 +25,7 @@ clients or fabricated production history.
 - Next.js 16 and React 19
 - TypeScript and Tailwind CSS 4
 - vinext and Cloudflare Workers-compatible output
-- OpenAI Sites hosting
+- Cloudflare Workers hosting
 
 ## Run locally
 
@@ -38,6 +40,12 @@ Open http://localhost:3000.
 
     npm run build
     npm test
+
+## Deploy to Cloudflare Workers
+
+Authenticate once with `npx wrangler login`, then run:
+
+    npm run cf:deploy
 
 ## Roadmap
 
