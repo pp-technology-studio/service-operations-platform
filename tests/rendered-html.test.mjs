@@ -10,4 +10,7 @@ test("production bundle contains the product identity", async () => {
   assert.match(bundle, /Work requiring attention/);
   assert.match(bundle, /Good morning, Pablo/);
   assert.match(bundle, /Sample operational data/);
+  assert.match(bundle, /Relationship management/);
+  assert.match(bundle, /Workflow orchestration/);
+  assert.match(bundle, /Operational intelligence/);
 });
