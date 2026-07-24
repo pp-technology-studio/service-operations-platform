@@ -12,19 +12,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
   const origin = host ? protocol + "://" + host : "http://localhost:3000";
   return {
-    title: "Service Operations Platform | Pablozxch Studios",
+    title: "Service Operations Platform | P&P Technology Studio",
     description: "A focused command center for service requests, work orders, ownership, SLAs, and client outcomes.",
     icons: { icon: "/favicon.png", shortcut: "/favicon.png" },
     openGraph: {
-      title: "Service Operations Platform",
-      description: "From request to resolution.",
+      title: "Service Operations Platform | P&P Technology Studio",
+      description: "A functional operations-management demonstration using clearly labeled sample data.",
       type: "website",
       images: [{ url: origin + "/og.png", width: 1744, height: 908, alt: "Service Operations Platform dashboard preview" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Service Operations Platform",
-      description: "From request to resolution.",
+      title: "Service Operations Platform | P&P Technology Studio",
+      description: "A functional operations-management demonstration using clearly labeled sample data.",
       images: [origin + "/og.png"],
     },
   };

@@ -12,12 +12,12 @@ type WorkOrder = {
 
 const stages: Status[] = ["Intake", "In progress", "Review", "Resolved"];
 const seed: WorkOrder[] = [
-  { id: "WO-1048", title: "New team member access", client: "Atlas Construction", category: "Access", owner: "Pablo", priority: "High", status: "Intake", sla: "43m", updated: "9 min ago" },
-  { id: "WO-1047", title: "Quarterly export timing out", client: "Northstar Retail", category: "Data", owner: "Maya", priority: "Critical", status: "In progress", sla: "18m", updated: "14 min ago" },
-  { id: "WO-1046", title: "Approval workflow adjustment", client: "Lumen Health", category: "Workflow", owner: "Pablo", priority: "Medium", status: "Review", sla: "3h 12m", updated: "26 min ago" },
-  { id: "WO-1045", title: "Branch dashboard permissions", client: "Cedar Finance", category: "Security", owner: "Noah", priority: "High", status: "In progress", sla: "1h 05m", updated: "41 min ago" },
-  { id: "WO-1044", title: "Invoice notification template", client: "Atlas Construction", category: "Automation", owner: "Maya", priority: "Low", status: "Resolved", sla: "Met", updated: "1h ago" },
-  { id: "WO-1043", title: "Customer import validation", client: "Northstar Retail", category: "Data", owner: "Pablo", priority: "Medium", status: "Intake", sla: "4h 20m", updated: "2h ago" },
+  { id: "WO-1048", title: "New team member access", client: "Demo Account A", category: "Access", owner: "Service Desk", priority: "High", status: "Intake", sla: "43m", updated: "9 min ago" },
+  { id: "WO-1047", title: "Quarterly export timing out", client: "Demo Account B", category: "Data", owner: "Data Support", priority: "Critical", status: "In progress", sla: "18m", updated: "14 min ago" },
+  { id: "WO-1046", title: "Approval workflow adjustment", client: "Demo Account C", category: "Workflow", owner: "Service Desk", priority: "Medium", status: "Review", sla: "3h 12m", updated: "26 min ago" },
+  { id: "WO-1045", title: "Branch dashboard permissions", client: "Demo Account D", category: "Security", owner: "Platform Support", priority: "High", status: "In progress", sla: "1h 05m", updated: "41 min ago" },
+  { id: "WO-1044", title: "Invoice notification template", client: "Demo Account A", category: "Automation", owner: "Data Support", priority: "Low", status: "Resolved", sla: "Met", updated: "1h ago" },
+  { id: "WO-1043", title: "Customer import validation", client: "Demo Account B", category: "Data", owner: "Service Desk", priority: "Medium", status: "Intake", sla: "4h 20m", updated: "2h ago" },
 ];
 const filters = ["All work", "My work", "Urgent", "At risk"];
 const nav: { id: View; label: string; icon: string }[] = [
@@ -28,10 +28,10 @@ const nav: { id: View; label: string; icon: string }[] = [
   { id: "reports", label: "Reports", icon: "RP" },
 ];
 const clients = [
-  { name: "Atlas Construction", industry: "Construction", contact: "Elena Torres", health: "Healthy", plan: "Operations Plus", satisfaction: "4.9", initials: "AC" },
-  { name: "Northstar Retail", industry: "Retail", contact: "Daniel Kim", health: "Needs attention", plan: "Data & Automation", satisfaction: "4.5", initials: "NR" },
-  { name: "Lumen Health", industry: "Healthcare", contact: "Sofia Mendes", health: "Healthy", plan: "Workflow Core", satisfaction: "4.8", initials: "LH" },
-  { name: "Cedar Finance", industry: "Financial services", contact: "Marcus Hill", health: "Healthy", plan: "Security Plus", satisfaction: "4.9", initials: "CF" },
+  { name: "Demo Account A", industry: "Sample organization", contact: "Sample contact", health: "Healthy", plan: "Demonstration plan", satisfaction: "4.9", initials: "DA" },
+  { name: "Demo Account B", industry: "Sample organization", contact: "Sample contact", health: "Needs attention", plan: "Demonstration plan", satisfaction: "4.5", initials: "DB" },
+  { name: "Demo Account C", industry: "Sample organization", contact: "Sample contact", health: "Healthy", plan: "Demonstration plan", satisfaction: "4.8", initials: "DC" },
+  { name: "Demo Account D", industry: "Sample organization", contact: "Sample contact", health: "Healthy", plan: "Demonstration plan", satisfaction: "4.9", initials: "DD" },
 ];
 const automationSeed = [
   { id: "auto-1", name: "Request acknowledgement", trigger: "New request created", action: "Email client and assign owner", runs: "184", lastRun: "9 min ago" },
@@ -63,7 +63,7 @@ export default function Home() {
     const matchesQuery = text.includes(query.trim().toLowerCase());
     const matchesFilter =
       filter === "All work" ||
-      (filter === "My work" && order.owner === "Pablo") ||
+      (filter === "My work" && order.owner === "Service Desk") ||
       (filter === "Urgent" && ["Critical", "High"].includes(order.priority)) ||
       (filter === "At risk" && order.status !== "Resolved" && ["Critical", "High"].includes(order.priority));
     return matchesQuery && matchesFilter;
@@ -93,7 +93,7 @@ export default function Home() {
     const number = Math.max(...orders.map((order) => Number(order.id.replace("WO-", "")))) + 1;
     const next: WorkOrder = {
       id: "WO-" + number, title: title.trim(), client: client.trim(), category: "General",
-      owner: "Pablo", priority: "Medium", status: "Intake", sla: "4h 00m", updated: "Just now",
+      owner: "Service Desk", priority: "Medium", status: "Intake", sla: "4h 00m", updated: "Just now",
     };
     setOrders((current) => [next, ...current]);
     setSelectedId(next.id);
@@ -150,21 +150,21 @@ export default function Home() {
         <p className="nav-label">Workspace</p>
         <Navigation activeView={activeView} openCount={openCount} onNavigate={navigate} />
         <div className="grow" />
-        <div className="health"><i />All systems operational<small>Last checked 2 min ago</small></div>
-        <div className="profile"><b>PZ</b><span><strong>Pablo</strong><small>Workspace admin</small></span><em>Demo</em></div>
+        <div className="health"><i />Demo systems operational<small>Illustrative status only</small></div>
+        <div className="profile"><b>ST</b><span><strong>Service team</strong><small>Workspace admin</small></span><em>Demo</em></div>
       </aside>
 
       <section className="workspace">
         <header className="topbar">
           <div className="mobile"><Brand /></div>
           <label className="search"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search work, clients, owners..." aria-label="Search work orders" /><kbd>⌘ K</kbd></label>
-          <div className="top-actions"><span className="demo">Demo workspace</span><span className="status-dot" aria-label="All systems operational"><i /></span></div>
+          <div className="top-actions"><span className="demo">Functional demo · Fictional sample data</span><span className="status-dot" aria-label="Illustrative demo status"><i /></span></div>
           <div className="mobile-nav"><Navigation activeView={activeView} openCount={openCount} onNavigate={navigate} /></div>
         </header>
 
         <div className="content" aria-live="polite">
           {activeView === "overview" && <>
-            <ViewHeading eyebrow="Wednesday, July 22 · Sample operational data" title="Good morning, Pablo." description="Here is what needs attention across service operations." action={() => setModal(true)} />
+            <ViewHeading eyebrow="Sample operational data" title="Good morning, team." description="Here is what needs attention across service operations." action={() => setModal(true)} />
             <section className="metrics" aria-label="Operational metrics">
               <Metric icon="OP" label="Open requests" value={String(openCount)} note={activeCount + " currently in progress"} trend="↑ 12%" tone="green" />
               <Metric icon="SL" label="SLA compliance" value="94.2%" note="Across the last 30 days" trend="↑ 2.4%" tone="cyan" />
@@ -235,7 +235,7 @@ export default function Home() {
           <p className="eyebrow">Create work</p><h2 id="modal-title">New service request</h2><p>Capture the essentials now. Enrich the request after intake.</p>
           <form onSubmit={createRequest}>
             <label>Request title<input autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Add finance dashboard access" /></label>
-            <label>Client<input value={client} onChange={(event) => setClient(event.target.value)} placeholder="Northstar Retail" /></label>
+            <label>Client<input value={client} onChange={(event) => setClient(event.target.value)} placeholder="Demo Account E" /></label>
             <div className="modal-actions"><button className="secondary" type="button" onClick={() => setModal(false)}>Cancel</button><button className="primary" type="submit" disabled={!title.trim() || !client.trim()}>Create request</button></div>
           </form>
         </section>
@@ -253,7 +253,7 @@ function ViewHeading({ eyebrow, title, description, action }: { eyebrow: string;
 }
 
 function Brand() {
-  return <div className="brand"><span className="mark"><i /><i /></span><span><strong>OpsFlow</strong><small>Pablozxch Studios</small></span></div>;
+  return <div className="brand"><span className="mark"><i /><i /></span><span><strong>OpsFlow</strong><small>P&amp;P Technology Studio</small></span></div>;
 }
 
 function Metric({ icon, label, value, note, trend, tone }: { icon: string; label: string; value: string; note: string; trend: string; tone: string }) {
