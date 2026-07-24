@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "Service Operations Platform | P&P Technology Studio",
       description: "A functional operations-management demonstration using clearly labeled sample data.",
       type: "website",
-      images: [{ url: origin + "/og.png", width: 1744, height: 908, alt: "Service Operations Platform dashboard preview" }],
+      images: [{ url: origin + "/og.png", width: 1731, height: 909, alt: "Service Operations Platform dashboard preview" }],
     },
     twitter: {
       card: "summary_large_image",
