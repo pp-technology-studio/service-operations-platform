@@ -3,10 +3,11 @@
 A focused command center for service businesses to manage clients, requests,
 work ownership, service levels, and operational outcomes.
 
-Built by **Pablozxch Studios** as the first product in a new portfolio of
-practical information systems.
+This is a functional demonstration by **P&P Technology Studio**. It shows how
+a service organization can coordinate requests, ownership, service levels, and
+operational reporting in one workspace.
 
-**Live product:** [Open the Cloudflare deployment](https://pablozxch-service-operations.pablozxch.workers.dev)
+**Live demonstration:** [Open operations.pptechnologystudio.com](https://operations.pptechnologystudio.com/)
 
 ## Product proof
 
@@ -17,8 +18,9 @@ practical information systems.
 - Clear priority, ownership, SLA, and activity context.
 - Accessible keyboard focus and reduced-motion support.
 
-The workspace uses clearly labeled sample data. It does not represent real
-clients or fabricated production history.
+The workspace uses clearly labeled fictional sample data. It is not client
+work and does not represent real customers, testimonials, production history,
+or business performance.
 
 ## Technology
 
@@ -58,3 +60,5 @@ Authenticate once with `npx wrangler login`, then run:
 
 Development activity is recorded when it happens. This project does not
 backdate commits, fabricate contribution history, or publish empty placeholders.
+
+Copyright © 2026 P&P Technology Studio. All rights reserved.
